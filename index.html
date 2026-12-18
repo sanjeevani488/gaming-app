@@ -1,0 +1,1094 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMEVERSE | Gaming World</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
+
+:root{
+--bg:#090b16;
+--panel:#121629;
+--card:#171d33;
+--text:#fff;
+--muted:#9ba5c1;
+--accent:#a855f7;
+--border:#292f49;
+}
+
+body{background:var(--bg);color:var(--text);min-height:100vh}
+
+header{
+height:75px;
+background:#101426;
+border-bottom:1px solid var(--border);
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 6%;
+position:sticky;
+top:0;
+z-index:10;
+}
+
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#b65cff}
+
+.header-right{display:flex;align-items:center;gap:15px}
+
+.header-right button{
+background:#202740;
+border:1px solid var(--border);
+color:white;
+padding:10px 15px;
+border-radius:10px;
+cursor:pointer;
+}
+
+.hero{
+margin:30px 6%;
+min-height:260px;
+border-radius:22px;
+padding:40px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:linear-gradient(110deg,#37126e,#6c2bc0,#a34df2);
+overflow:hidden;
+position:relative;
+}
+
+.hero h1{font-size:42px;font-weight:900;margin-bottom:14px}
+.hero p{font-size:14px;line-height:1.8;color:#eee}
+.hero button{
+margin-top:22px;
+padding:13px 24px;
+border:0;
+background:white;
+color:#6025a6;
+font-weight:800;
+border-radius:10px;
+cursor:pointer;
+}
+
+.hero-art{font-size:120px;filter:drop-shadow(0 15px 20px #16092f)}
+
+.container{padding:0 6% 50px}
+
+.search-area{
+display:flex;
+gap:15px;
+margin:30px 0;
+}
+
+.search-area input{
+flex:1;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:12px;
+padding:16px;
+color:white;
+font-size:14px;
+outline:none;
+}
+
+.search-area input:focus{border-color:#b65cff}
+
+.category{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:32px;
+}
+
+.category button{
+background:var(--panel);
+border:1px solid var(--border);
+color:var(--muted);
+padding:11px 18px;
+border-radius:25px;
+cursor:pointer;
+font-size:12px;
+font-weight:700;
+}
+
+.category button.active,.category button:hover{
+background:#a855f7;
+color:white;
+border-color:#a855f7;
+}
+
+.section-heading{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.section-heading h2{font-size:22px;font-weight:800}
+.section-heading span{font-size:12px;color:var(--muted)}
+
+.game-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+margin-bottom:45px;
+}
+
+.game-card{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:17px;
+overflow:hidden;
+cursor:pointer;
+transition:.3s;
+}
+
+.game-card:hover{
+transform:translateY(-7px);
+border-color:#b65cff;
+box-shadow:0 12px 30px #0006;
+}
+
+.game-cover{
+height:155px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:75px;
+position:relative;
+overflow:hidden;
+}
+
+.game-cover:after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(transparent,#0003);
+}
+
+.game-info{padding:16px}
+
+.game-info h3{font-size:15px;margin-bottom:7px}
+.game-info p{font-size:11px;color:var(--muted);margin-bottom:14px}
+
+.game-bottom{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.game-type{
+font-size:10px;
+color:#d5a3ff;
+background:#a855f727;
+padding:6px 9px;
+border-radius:20px;
+}
+
+.play-btn{
+background:#a855f7;
+color:white;
+border:0;
+padding:8px 13px;
+border-radius:8px;
+font-size:11px;
+font-weight:800;
+cursor:pointer;
+}
+
+.play-btn:hover{background:#c084fc}
+
+.no-results{
+grid-column:1/-1;
+text-align:center;
+padding:50px;
+color:var(--muted);
+}
+
+footer{
+text-align:center;
+border-top:1px solid var(--border);
+padding:28px;
+color:var(--muted);
+font-size:12px;
+}
+
+/* GAME WINDOW */
+
+.modal{
+position:fixed;
+inset:0;
+background:#000e;
+z-index:100;
+display:none;
+align-items:center;
+justify-content:center;
+padding:15px;
+}
+
+.modal.show{display:flex}
+
+.modal-box{
+background:#151b30;
+border:1px solid #3c4260;
+border-radius:20px;
+width:100%;
+max-width:650px;
+max-height:90vh;
+overflow:auto;
+padding:25px;
+}
+
+.modal-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+}
+
+.modal-header button{
+background:#343c55;
+color:white;
+border:0;
+padding:10px 14px;
+border-radius:9px;
+cursor:pointer;
+}
+
+.game-area{text-align:center;min-height:250px}
+
+.game-area h2{margin-bottom:15px}
+.game-area p{color:var(--muted);font-size:13px;margin-bottom:15px}
+
+.game-action{
+background:#a855f7;
+color:white;
+border:0;
+padding:12px 22px;
+border-radius:9px;
+cursor:pointer;
+font-weight:700;
+margin:8px;
+}
+
+.ttt{
+display:grid;
+grid-template-columns:repeat(3,85px);
+gap:8px;
+justify-content:center;
+margin:20px auto;
+}
+
+.ttt button{
+height:85px;
+font-size:35px;
+background:#262e49;
+border:1px solid #454c69;
+border-radius:12px;
+color:white;
+cursor:pointer;
+}
+
+.memory{
+display:grid;
+grid-template-columns:repeat(4,65px);
+justify-content:center;
+gap:9px;
+}
+
+.memory button{
+height:65px;
+font-size:25px;
+background:#303958;
+border:0;
+border-radius:10px;
+cursor:pointer;
+}
+
+#snakeCanvas{
+background:#10172a;
+border:2px solid #a855f7;
+border-radius:10px;
+max-width:100%;
+}
+
+#clickTarget{
+background:#a855f7;
+width:125px;
+height:125px;
+border-radius:50%;
+border:0;
+font-size:40px;
+cursor:pointer;
+margin:20px;
+}
+
+@media(max-width:1000px){
+.game-grid{grid-template-columns:repeat(3,1fr)}
+.hero h1{font-size:32px}
+}
+
+@media(max-width:700px){
+.game-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+.hero{padding:25px;min-height:220px}
+.hero h1{font-size:26px}
+.hero-art{font-size:65px}
+.game-cover{height:120px;font-size:55px}
+.container{padding:0 4% 35px}
+header{padding:0 4%}
+}
+
+@media(max-width:420px){
+.game-grid{grid-template-columns:repeat(2,1fr)}
+.game-info{padding:11px}
+.game-info h3{font-size:12px}
+.game-info p{font-size:10px}
+.logo{font-size:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎮 GAME<span>VERSE</span></div>
+    <div class="header-right">
+        <button onclick="showAll()">🎯 All Games</button>
+        <button onclick="toggleTheme()">🌙</button>
+    </div>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>ENTER THE<br>GAMING WORLD!</h1>
+        <p>Discover your favourite games.<br>
+        Play, compete and enjoy unlimited fun!</p>
+        <button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">
+            EXPLORE GAMES →
+        </button>
+    </div>
+    <div class="hero-art">👾</div>
+</section>
+
+<main class="container" id="games">
+
+<div class="section-heading">
+    <h2>🔥 Explore Games</h2>
+    <span id="gameCount">20+ Games</span>
+</div>
+
+<div class="search-area">
+    <input id="search" type="search" placeholder="🔍 Search your favourite game..." oninput="filterGames()">
+</div>
+
+<div class="category">
+    <button class="active" onclick="setCategory('All',this)">All Games</button>
+    <button onclick="setCategory('Action',this)">Action</button>
+    <button onclick="setCategory('Adventure',this)">Adventure</button>
+    <button onclick="setCategory('Racing',this)">Racing</button>
+    <button onclick="setCategory('Puzzle',this)">Puzzle</button>
+    <button onclick="setCategory('Sports',this)">Sports</button>
+    <button onclick="setCategory('Mini Games',this)">Mini Games</button>
+</div>
+
+<div class="game-grid" id="gameGrid"></div>
+
+</main>
+
+<footer>
+    <h3>🎮 GAMEVERSE</h3>
+    <br>
+    Your Ultimate Gaming Destination
+    <br><br>
+    © 2026 GAMEVERSE | All Rights Reserved
+</footer>
+
+<!-- GAME MODAL -->
+
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="modalTitle">Game</h3>
+            <button onclick="closeGame()">✕ Close</button>
+        </div>
+        <div class="game-area" id="gameArea"></div>
+    </div>
+</div>
+
+<script>
+
+// GAME DATABASE
+
+const games=[
+
+{
+name:"Subway Surfers",
+emoji:"🚆",
+category:"Adventure",
+description:"Run, jump and avoid trains!",
+color:"linear-gradient(135deg,#ed7629,#eacb42)",
+url:"https://poki.com/en/g/subway-surfers",
+type:"Browser Game"
+},
+
+{
+name:"Temple Run 2",
+emoji:"🏃",
+category:"Adventure",
+description:"Escape from the evil monster!",
+color:"linear-gradient(135deg,#a76c25,#3d783b)",
+url:"https://poki.com/en/g/temple-run-2",
+type:"Browser Game"
+},
+
+{
+name:"PUBG Mobile",
+emoji:"🔫",
+category:"Action",
+description:"Battle royale survival game.",
+color:"linear-gradient(135deg,#4b5260,#1b2438)",
+url:"https://www.pubgmobile.com/en_US/",
+type:"Official Site"
+},
+
+{
+name:"Free Fire",
+emoji:"🔥",
+category:"Action",
+description:"Survive and become the champion.",
+color:"linear-gradient(135deg,#b33b22,#f4a22e)",
+url:"https://ff.garena.com/",
+type:"Official Site"
+},
+
+{
+name:"Candy Crush",
+emoji:"🍬",
+category:"Puzzle",
+description:"Match colourful candies.",
+color:"linear-gradient(135deg,#e74b9e,#8235d1)",
+url:"https://www.candycrush.com/",
+type:"Official Site"
+},
+
+{
+name:"Minecraft Classic",
+emoji:"🧱",
+category:"Adventure",
+description:"Build your own block world.",
+color:"linear-gradient(135deg,#558c48,#274b2d)",
+url:"https://classic.minecraft.net/",
+type:"Browser Game"
+},
+
+{
+name:"Hill Climb Racing",
+emoji:"🚙",
+category:"Racing",
+description:"Drive across challenging hills.",
+color:"linear-gradient(135deg,#d17b27,#7b4b23)",
+url:"https://poki.com/en/games",
+type:"Game Library"
+},
+
+{
+name:"Angry Birds",
+emoji:"🐦",
+category:"Puzzle",
+description:"Launch birds and break structures.",
+color:"linear-gradient(135deg,#e84d43,#9d2433)",
+url:"https://poki.com/en/games",
+type:"Game Library"
+},
+
+{
+name:"Drive Mad",
+emoji:"🏎️",
+category:"Racing",
+description:"Drive through crazy obstacles.",
+color:"linear-gradient(135deg,#df6a29,#7d341f)",
+url:"https://poki.com/en/g/drive-mad",
+type:"Browser Game"
+},
+
+{
+name:"Stickman Hook",
+emoji:"🪝",
+category:"Action",
+description:"Swing through exciting levels.",
+color:"linear-gradient(135deg,#7c4ce0,#29245c)",
+url:"https://poki.com/en/g/stickman-hook",
+type:"Browser Game"
+},
+
+{
+name:"Smash Karts",
+emoji:"🏁",
+category:"Racing",
+description:"Multiplayer kart racing fun.",
+color:"linear-gradient(135deg,#247bd2,#2b376e)",
+url:"https://poki.com/en/g/smash-karts",
+type:"Browser Game"
+},
+
+{
+name:"Retro Bowl",
+emoji:"🏈",
+category:"Sports",
+description:"Manage your football team.",
+color:"linear-gradient(135deg,#b47b37,#533b25)",
+url:"https://poki.com/en/g/retro-bowl",
+type:"Browser Game"
+},
+
+{
+name:"Level Devil",
+emoji:"😈",
+category:"Adventure",
+description:"Avoid tricky traps and win.",
+color:"linear-gradient(135deg,#8e3030,#3c172b)",
+url:"https://poki.com/en/g/level-devil",
+type:"Browser Game"
+},
+
+{
+name:"Drift Boss",
+emoji:"🚘",
+category:"Racing",
+description:"Master the art of drifting.",
+color:"linear-gradient(135deg,#277eaa,#20385b)",
+url:"https://poki.com/en/g/drift-boss",
+type:"Browser Game"
+},
+
+{
+name:"2048",
+emoji:"🔢",
+category:"Mini Games",
+description:"Combine numbers to reach 2048.",
+builtin:"2048",
+type:"Play Here"
+},
+
+{
+name:"Snake Game",
+emoji:"🐍",
+category:"Mini Games",
+description:"Eat food and grow your snake.",
+builtin:"snake",
+type:"Play Here"
+},
+
+{
+name:"Tic Tac Toe",
+emoji:"⭕",
+category:"Mini Games",
+description:"Challenge yourself in X and O.",
+builtin:"tic",
+type:"Play Here"
+},
+
+{
+name:"Memory Match",
+emoji:"🧠",
+category:"Mini Games",
+description:"Find matching emoji pairs.",
+builtin:"memory",
+type:"Play Here"
+},
+
+{
+name:"Click Challenge",
+emoji:"🎯",
+category:"Mini Games",
+description:"Test your clicking speed.",
+builtin:"click",
+type:"Play Here"
+},
+
+{
+name:"Temple Run 2 - Frozen Shadows",
+emoji:"🏛️",
+category:"Adventure",
+description:"Explore another Temple Run world.",
+color:"linear-gradient(135deg,#344f89,#17213d)",
+url:"https://poki.com/en/g/temple-run-2-frozen-shadows",
+type:"Browser Game"
+},
+
+{
+name:"Subway Surfers Match",
+emoji:"🚇",
+category:"Puzzle",
+description:"A Subway Surfers puzzle adventure.",
+color:"linear-gradient(135deg,#4c9acb,#4c3b91)",
+url:"https://poki.com/en/g/subway-surfers-match",
+type:"Browser Game"
+},
+
+{
+name:"More Free Games",
+emoji:"🌎",
+category:"Adventure",
+description:"Discover hundreds of other games.",
+url:"https://poki.com/",
+type:"Game Library"
+}
+
+];
+
+let activeCategory="All";
+
+function renderGames(){
+    const search=document.getElementById("search").value.toLowerCase();
+
+    const filtered=games.filter(g=>{
+        const matchesSearch=g.name.toLowerCase().includes(search);
+        const matchesCategory=activeCategory==="All"||g.category===activeCategory;
+        return matchesSearch&&matchesCategory;
+    });
+
+    document.getElementById("gameCount").textContent=filtered.length+" Games";
+
+    document.getElementById("gameGrid").innerHTML=
+    filtered.length?filtered.map(g=>`
+        <div class="game-card" onclick="launchGame('${g.name.replace(/'/g,"\\'")}')">
+            <div class="game-cover" style="background:${g.color||'linear-gradient(135deg,#33265f,#181b35)'}">
+                ${g.emoji}
+            </div>
+            <div class="game-info">
+                <h3>${g.name}</h3>
+                <p>${g.description}</p>
+                <div class="game-bottom">
+                    <span class="game-type">${g.type}</span>
+                    <button class="play-btn">PLAY ▶</button>
+                </div>
+            </div>
+        </div>
+    `).join(''):
+    '<div class="no-results">😕 No games found. Try another search!</div>';
+}
+
+function filterGames(){
+    renderGames();
+}
+
+function setCategory(category,button){
+    activeCategory=category;
+
+    document.querySelectorAll(".category button").forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+
+    renderGames();
+}
+
+function showAll(){
+    activeCategory="All";
+    document.getElementById("search").value="";
+
+    document.querySelectorAll(".category button").forEach(b=>b.classList.remove("active"));
+    document.querySelector(".category button").classList.add("active");
+
+    renderGames();
+    document.getElementById("games").scrollIntoView({behavior:"smooth"});
+}
+
+// GAME LAUNCHER
+
+function launchGame(name){
+    const game=games.find(g=>g.name===name);
+    if(!game)return;
+
+    if(game.url){
+        window.open(game.url,"_blank","noopener,noreferrer");
+        return;
+    }
+
+    document.getElementById("modal").classList.add("show");
+    document.getElementById("modalTitle").textContent=game.name;
+
+    if(game.builtin==="tic")startTic();
+    if(game.builtin==="memory")startMemory();
+    if(game.builtin==="click")startClick();
+    if(game.builtin==="snake")startSnake();
+    if(game.builtin==="2048")start2048();
+}
+
+function closeGame(){
+    document.getElementById("modal").classList.remove("show");
+    clearInterval(snakeTimer);
+    clearInterval(clickTimer);
+}
+
+function setGame(content){
+    document.getElementById("gameArea").innerHTML=content;
+}
+
+// TIC TAC TOE
+
+let ticBoard=[];
+let ticTurn="X";
+
+function startTic(){
+    ticBoard=Array(9).fill("");
+    ticTurn="X";
+
+    setGame(`
+        <h2>⭕ Tic Tac Toe</h2>
+        <p>Player X vs Player O</p>
+        <h3 id="ticStatus">Player X Turn</h3>
+        <div class="ttt">
+            ${Array.from({length:9},(_,i)=>`
+                <button onclick="ticMove(${i})" id="tic${i}"></button>
+            `).join("")}
+        </div>
+        <button class="game-action" onclick="startTic()">Restart Game</button>
+    `);
+}
+
+function ticMove(i){
+    if(ticBoard[i]||ticWinner())return;
+
+    ticBoard[i]=ticTurn;
+    document.getElementById("tic"+i).textContent=ticTurn;
+
+    if(ticWinner()){
+        document.getElementById("ticStatus").textContent=ticTurn+" Wins! 🎉";
+        return;
+    }
+
+    if(ticBoard.every(Boolean)){
+        document.getElementById("ticStatus").textContent="It's a Draw!";
+        return;
+    }
+
+    ticTurn=ticTurn==="X"?"O":"X";
+    document.getElementById("ticStatus").textContent="Player "+ticTurn+" Turn";
+}
+
+function ticWinner(){
+    const lines=[
+        [0,1,2],[3,4,5],[6,7,8],
+        [0,3,6],[1,4,7],[2,5,8],
+        [0,4,8],[2,4,6]
+    ];
+
+    return lines.some(line=>
+        ticBoard[line[0]]&&
+        ticBoard[line[0]]===ticBoard[line[1]]&&
+        ticBoard[line[1]]===ticBoard[line[2]]
+    );
+}
+
+// MEMORY GAME
+
+let memoryCards=[];
+let memoryOpen=[];
+let memoryLocked=false;
+let memoryMatches=0;
+
+function startMemory(){
+    const icons=["🍎","🍌","🍇","🍉","🍒","🍓","🥝","🍍"];
+    memoryCards=[...icons,...icons].sort(()=>Math.random()-.5);
+    memoryOpen=[];
+    memoryLocked=false;
+    memoryMatches=0;
+
+    setGame(`
+        <h2>🧠 Memory Match</h2>
+        <p>Find all matching pairs!</p>
+        <h3 id="memoryScore">Matches: 0 / 8</h3>
+        <br>
+        <div class="memory">
+        ${memoryCards.map((v,i)=>`
+            <button id="mem${i}" onclick="memoryFlip(${i})">?</button>
+        `).join("")}
+        </div>
+        <br>
+        <button class="game-action" onclick="startMemory()">Restart</button>
+    `);
+}
+
+function memoryFlip(i){
+    if(memoryLocked||memoryOpen.includes(i))return;
+
+    const btn=document.getElementById("mem"+i);
+    btn.textContent=memoryCards[i];
+    memoryOpen.push(i);
+
+    if(memoryOpen.length===2){
+        const [a,b]=memoryOpen;
+
+        if(memoryCards[a]===memoryCards[b]){
+            document.getElementById("mem"+a).style.background="#177d5d";
+            document.getElementById("mem"+b).style.background="#177d5d";
+            memoryMatches++;
+            memoryOpen=[];
+            document.getElementById("memoryScore").textContent=
+                "Matches: "+memoryMatches+" / 8";
+
+            if(memoryMatches===8)notify("You won! 🎉");
+        }else{
+            memoryLocked=true;
+            setTimeout(()=>{
+                document.getElementById("mem"+a).textContent="?";
+                document.getElementById("mem"+b).textContent="?";
+                memoryOpen=[];
+                memoryLocked=false;
+            },800);
+        }
+    }
+}
+
+// CLICK CHALLENGE
+
+let clicks=0;
+let clickTime=10;
+let clickTimer=null;
+
+function startClick(){
+    clicks=0;
+    clickTime=10;
+    clearInterval(clickTimer);
+
+    setGame(`
+        <h2>🎯 Click Challenge</h2>
+        <p>Click the button as fast as possible in 10 seconds!</p>
+        <h3 id="clickTime">Time: 10</h3>
+        <h3 id="clickScore">Score: 0</h3>
+        <button id="clickTarget" onclick="doClick()">👆</button>
+        <br>
+        <button class="game-action" onclick="startClick()">Restart</button>
+    `);
+
+    clickTimer=setInterval(()=>{
+        clickTime--;
+        const el=document.getElementById("clickTime");
+        if(el)el.textContent="Time: "+clickTime;
+
+        if(clickTime<=0){
+            clearInterval(clickTimer);
+            const target=document.getElementById("clickTarget");
+            if(target)target.disabled=true;
+            notify("Time up! Score: "+clicks);
+        }
+    },1000);
+}
+
+function doClick(){
+    clicks++;
+    const el=document.getElementById("clickScore");
+    if(el)el.textContent="Score: "+clicks;
+}
+
+// SNAKE GAME
+
+let snake=[];
+let food={x:10,y:10};
+let snakeDir={x:1,y:0};
+let snakeTimer=null;
+let snakeScore=0;
+
+function startSnake(){
+    clearInterval(snakeTimer);
+
+    snake=[
+        {x:5,y:10},
+        {x:4,y:10},
+        {x:3,y:10}
+    ];
+
+    snakeDir={x:1,y:0};
+    snakeScore=0;
+
+    setGame(`
+        <h2>🐍 Snake Game</h2>
+        <p>Use arrow keys to move. Eat food and grow!</p>
+        <h3 id="snakeScore">Score: 0</h3>
+        <canvas id="snakeCanvas" width="320" height="320"></canvas>
+        <br>
+        <button class="game-action" onclick="startSnake()">Restart</button>
+        <p>Desktop: Arrow keys | Mobile: Use buttons below</p>
+        <div>
+            <button class="game-action" onclick="changeSnake(0,-1)">⬆</button><br>
+            <button class="game-action" onclick="changeSnake(-1,0)">⬅</button>
+            <button class="game-action" onclick="changeSnake(1,0)">➡</button><br>
+            <button class="game-action" onclick="changeSnake(0,1)">⬇</button>
+        </div>
+    `);
+
+    food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)};
+    snakeDraw();
+
+    snakeTimer=setInterval(snakeMove,130);
+}
+
+function changeSnake(x,y){
+    if(x===-snakeDir.x&&y===-snakeDir.y)return;
+    snakeDir={x,y};
+}
+
+document.addEventListener("keydown",e=>{
+    if(!document.getElementById("modal").classList.contains("show"))return;
+
+    if(e.key==="ArrowUp")changeSnake(0,-1);
+    if(e.key==="ArrowDown")changeSnake(0,1);
+    if(e.key==="ArrowLeft")changeSnake(-1,0);
+    if(e.key==="ArrowRight")changeSnake(1,0);
+});
+
+function snakeMove(){
+    const head={
+        x:snake[0].x+snakeDir.x,
+        y:snake[0].y+snakeDir.y
+    };
+
+    if(head.x<0||head.x>=20||head.y<0||head.y>=20||
+       snake.some(s=>s.x===head.x&&s.y===head.y)){
+        clearInterval(snakeTimer);
+        notify("Game Over! Score: "+snakeScore);
+        return;
+    }
+
+    snake.unshift(head);
+
+    if(head.x===food.x&&head.y===food.y){
+        snakeScore+=10;
+        document.getElementById("snakeScore").textContent="Score: "+snakeScore;
+
+        do{
+            food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)};
+        }while(snake.some(s=>s.x===food.x&&s.y===food.y));
+    }else{
+        snake.pop();
+    }
+
+    snakeDraw();
+}
+
+function snakeDraw(){
+    const canvas=document.getElementById("snakeCanvas");
+    if(!canvas)return;
+
+    const ctx=canvas.getContext("2d");
+    ctx.clearRect(0,0,320,320);
+
+    ctx.fillStyle="#ff637d";
+    ctx.fillRect(food.x*16,food.y*16,15,15);
+
+    ctx.fillStyle="#40dc9c";
+    snake.forEach(s=>ctx.fillRect(s.x*16,s.y*16,14,14));
+}
+
+// 2048 GAME
+
+let board2048=[];
+
+function start2048(){
+    board2048=Array(16).fill(0);
+    add2048();
+    add2048();
+    draw2048();
+
+    document.onkeydown=e=>{
+        if(!document.getElementById("modal").classList.contains("show"))return;
+        if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;
+        e.preventDefault();
+        move2048(e.key);
+    };
+}
+
+function add2048(){
+    const empty=board2048.map((v,i)=>v===0?i:-1).filter(i=>i>=0);
+    if(empty.length){
+        board2048[empty[Math.floor(Math.random()*empty.length)]]=Math.random()<.9?2:4;
+    }
+}
+
+function draw2048(){
+    const values=board2048.map(v=>`
+        <div style="
+        height:65px;display:grid;place-items:center;
+        background:${v?'#a855f7':'#29334d'};
+        border-radius:9px;font-size:22px;font-weight:900">
+        ${v||''}
+        </div>
+    `).join("");
+
+    setGame(`
+        <h2>🔢 2048</h2>
+        <p>Use arrow keys to combine matching numbers!</p>
+        <div style="display:grid;grid-template-columns:repeat(4,65px);gap:7px;justify-content:center">
+            ${values}
+        </div>
+        <br>
+        <button class="game-action" onclick="start2048()">Restart</button>
+    `);
+}
+
+function move2048(key){
+    const old=board2048.join(",");
+
+    for(let line=0;line<4;line++){
+        let indices=Array.from({length:4},(_,i)=>{
+            if(key==="ArrowLeft")return line*4+i;
+            if(key==="ArrowRight")return line*4+(3-i);
+            if(key==="ArrowUp")return i*4+line;
+            return (3-i)*4+line;
+        });
+
+        let nums=indices.map(i=>board2048[i]).filter(Boolean);
+
+        for(let i=0;i<nums.length-1;i++){
+            if(nums[i]===nums[i+1]){
+                nums[i]*=2;
+                nums.splice(i+1,1);
+            }
+        }
+
+        while(nums.length<4)nums.push(0);
+
+        indices.forEach((idx,i)=>board2048[idx]=nums[i]);
+    }
+
+    if(old!==board2048.join(",")){
+        add2048();
+        draw2048();
+
+        if(board2048.includes(2048))notify("You reached 2048! 🎉");
+    }
+}
+
+// THEME
+
+function toggleTheme(){
+    document.body.classList.toggle("light");
+
+    if(document.body.classList.contains("light")){
+        document.body.style.setProperty("--bg","#f0f1f9");
+        document.body.style.setProperty("--card","#fff");
+        document.body.style.setProperty("--panel","#fff");
+        document.body.style.setProperty("--text","#17182c");
+    }else{
+        document.body.style.setProperty("--bg","#090b16");
+        document.body.style.setProperty("--card","#171d33");
+        document.body.style.setProperty("--panel","#121629");
+        document.body.style.setProperty("--text","#fff");
+    }
+}
+
+const notify=message=>alert(message);
+
+// INITIAL LOAD
+
+renderGames();
+
+</script>
+</body>
+</html>
